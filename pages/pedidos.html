@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pedidos | Pizzaria</title>
+
+    <link rel="stylesheet" href="../css/pedidos.css">
+
+    <script src="../js/api.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/pedidos.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Pedidos</h1>
+
+        <nav>
+
+            <a href="mesas.html">Mesas</a>
+
+            <a href="produtos.html">Produtos</a>
+
+            <a href="comandas.html">Comandas</a>
+
+            <button type="button" id="btnLogout">
+                Sair
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <p id="identificacaoComanda"></p>
+
+        <section>
+
+            <h2>Adicionar pedido</h2>
+
+            <form id="formPedido">
+
+                <div id="itensPedido">
+
+                </div>
+
+                <button type="submit">
+                    Enviar pedido
+                </button>
+
+            </form>
+
+        </section>
+
+        <section>
+
+            <h2>Pedidos da comanda</h2>
+
+            <div id="pedidos">
+
+            </div>
+
+        </section>
+
+        <p id="mensagem"></p>
+
+    </main>
+
+</body>
+
+</html>
