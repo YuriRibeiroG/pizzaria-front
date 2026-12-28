@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
     // Formulário de login
@@ -9,8 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             evento.preventDefault();
 
-            const usuario = document.getElementById("usuario").value.trim();
-
+            const nome = document.getElementById("nome").value.trim();
             const senha = document.getElementById("senha").value;
 
             try {
@@ -21,27 +21,18 @@ document.addEventListener("DOMContentLoaded", () => {
                     "/api/login.php",
                     "POST",
                     {
-                        usuario: usuario,
+                        nome: nome,
                         senha: senha
                     }
                 );
 
-                if (!resultado.token) {
-
-                    throw new Error("A API não retornou o token.");
-
-                }
-
-                // Guardar JWT
-                localStorage.setItem("token", resultado.token);
-
-                // Guardar dados do garçom
+                // Guardar apenas os dados do garçom
                 localStorage.setItem(
                     "garcom",
                     JSON.stringify(resultado.garcom || {})
                 );
 
-                // Redirecionar para as mesas
+                // Ir para as mesas
                 window.location.href = "mesas.html";
 
             } catch (erro) {
@@ -72,8 +63,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             } finally {
 
-                localStorage.removeItem("token");
-
                 localStorage.removeItem("garcom");
 
                 window.location.href = "login.html";
@@ -81,33 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         });
-
-    }
-
-
-    // Verificar autenticação das páginas protegidas
-    const paginasProtegidas = [
-
-        "mesas.html",
-        "produtos.html",
-        "comandas.html",
-        "pedidos.html"
-
-    ];
-
-    const paginaAtual = window.location.pathname.split("/").pop();
-
-    if (paginasProtegidas.includes(paginaAtual) && !obterToken()) {
-
-        window.location.href = "login.html";
-
-    }
-
-
-    // Se já estiver autenticado, não permanecer na página de login
-    if (paginaAtual === "login.html" && obterToken()) {
-
-        window.location.href = "mesas.html";
 
     }
 

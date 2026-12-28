@@ -1,5 +1,5 @@
-const API_URL = "https://NOME-DO-SERVICO.onrender.com";
 
+const API_URL = "https://NOME-DO-SERVICO.onrender.com";
 
 async function apiFetch(rota, metodo = "GET", dados = null) {
 
@@ -21,10 +21,13 @@ async function apiFetch(rota, metodo = "GET", dados = null) {
         config.body = JSON.stringify(dados);
     }
 
-    const resposta = await fetch(
-        `${API_URL}${rota}`,
-        config
-    );
+    let resposta;
+
+    try {
+        resposta = await fetch(`${API_URL}${rota}`, config);
+    } catch {
+        throw new Error("Não foi possível conectar ao servidor.");
+    }
 
     const texto = await resposta.text();
 
@@ -53,7 +56,6 @@ async function apiFetch(rota, metodo = "GET", dados = null) {
     return resultado;
 }
 
-
 function escaparHTML(valor) {
 
     return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
@@ -66,7 +68,6 @@ function escaparHTML(valor) {
 
 }
 
-
 function formatarDinheiro(valor) {
 
     return Number(valor || 0).toLocaleString("pt-BR", {
@@ -76,7 +77,6 @@ function formatarDinheiro(valor) {
 
 }
 
-
 function mostrarMensagem(texto, erro = false) {
 
     const elemento = document.getElementById("mensagem");
@@ -84,7 +84,6 @@ function mostrarMensagem(texto, erro = false) {
     if (!elemento) return;
 
     elemento.textContent = texto;
-
     elemento.style.color = erro ? "red" : "green";
 
 }
